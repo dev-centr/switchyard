@@ -28,3 +28,5 @@ docs/_local-library-docs/
 *.lib
 *.dll
 dub.selections.json
+!/.editorconfig
+!/.gitattributes
