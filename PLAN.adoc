@@ -66,6 +66,21 @@ Windows already separates:
 
 Installers often rewrite ProgID + icon together. Switchyard treats them as separate tracks.
 
+== Source of truth
+
+Do not keep a Switchyard watchlist that copies the same names.
+
+* Who is responsible for a file, or for keys inside a shared file: that repo's `.devcentr/file-ownership.sdl`. Agents update it when they create the file and when they change it later. Skill `config-file-ownership` in `dev-centr/agent-rules`. Detail: `general/config-file-ownership.md` in that repo.
+* What a conventional name means (`README`, `LICENSE`, `CONTRIBUTING`, `AGENTS.md`, headers, `dub.json`, and the rest), and which glyph Explorer should show: `dev-centr/agent-rules/catalogs/file-roles.sdl`.
+* How to edit a settings file: that app's UniConfig vocabulary. The ownership file may name the profile id. It does not copy the schema.
+* Whether a key is deprecated or expired: that tool's config-lifecycle index. The ownership file may point at the index. It does not copy statuses.
+
+Switchyard applies Windows icon and association tracks from the first two files. A future register command stores a pointer, the way UniConfig stores a catalog pointer. It does not copy the claims.
+
+`DefaultIcon` is per extension. It cannot give `README.md` a different icon from any other Markdown file, and it cannot give one app's `*.local.json5` a different icon from every other JSON5 file. The Explorer hook has to be filename-aware, in this order: a sole-ownership claim that sets an icon or glyph, then a matching file role, then the ordinary content-type icon.
+
+`lock-icons` and the tray UI do not apply this yet. The SDL files are still the registration.
+
 == Essentials checklist (shipping)
 
 See Dev-Centr Software Product Essentials. For this Windows utility:
@@ -81,7 +96,7 @@ See Dev-Centr Software Product Essentials. For this Windows utility:
 
 * [x] Repo scaffold (D CLI, allow-list gitignore, changelog)
 * [x] Minimal association snapshot over HKCR/HKCU
-* [ ] SDL watchlist config
+* [ ] Apply `.devcentr/file-ownership.sdl` and `file-roles.sdl` (do not invent a separate watchlist)
 * [ ] Icon lock / restore
 * [ ] Hijack detect after install
 * [ ] CI release + installer

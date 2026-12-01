@@ -1,0 +1,11 @@
+= 2026-12-01
+
+== Ownership catalog is the watchlist
+
+The plan named a separate SDL watchlist. That would copy names that already have a home.
+
+* File responsibility, including a later edit and keys inside a shared file, is `.devcentr/file-ownership.sdl` in the repo that contains the file. Skill `config-file-ownership` in `dev-centr/agent-rules`.
+* Convention names and language glyphs are `catalogs/file-roles.sdl` in that same repo.
+* UniConfig keeps edit schemas. config-lifecycle keeps key status. Switchyard only applies icons and associations, and a future register command stores a pointer rather than a copy.
+* `DefaultIcon` cannot tell `README.md` from other Markdown. The hook has to match a sole-ownership claim, then a file role, then the ordinary content-type icon.
+* `lock-icons` does not apply this yet.

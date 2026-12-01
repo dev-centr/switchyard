@@ -3,6 +3,15 @@
 
 Timeline of Switchyard releases. Detail pages live under `changelog-details/`.
 
+== 2026-12-01
+
+=== Ownership catalog is the watchlist
+
+* Switchyard reads `.devcentr/file-ownership.sdl` and `agent-rules` `catalogs/file-roles.sdl`. It does not keep a third copy of those names.
+* Explorer icons have to be filename-aware. `DefaultIcon` is per extension.
+* `lock-icons` still does not apply the catalog.
+* Detail: link:changelog-details/2026-12-01%20-%20ownership-catalog.adoc[Ownership catalog is the watchlist].
+
 == 2026-11-15
 
 === README contents list
