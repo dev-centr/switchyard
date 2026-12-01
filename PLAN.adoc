@@ -79,7 +79,7 @@ Switchyard applies Windows icon and association tracks from the first two files.
 
 `DefaultIcon` is per extension. It cannot give `README.md` a different icon from any other Markdown file, and it cannot give one app's `*.local.json5` a different icon from every other JSON5 file. The Explorer hook has to be filename-aware, in this order: a sole-ownership claim that sets an icon or glyph, then a matching file role, then the ordinary content-type icon.
 
-`lock-icons` and the tray UI do not apply this yet. The SDL files are still the registration.
+`switchyard thumb install` registers that handler for the current user. It remembers the previous thumbnail handler for each extension. `thumb revert .md` puts one extension back. `thumb revert --all` restores every extension and leaves the handler registered. `thumb uninstall` restores every extension and removes the handler. `thumb settings` lists the state of each extension. `lock-icons` and the tray UI do not apply this yet.
 
 == Essentials checklist (shipping)
 

@@ -1,0 +1,11 @@
+= 2026-12-01
+
+== Thumbnail handler can be reverted per extension
+
+The handler stands in front of the system thumbnail generator. A file that matches an ownership claim or a filename role is drawn here. Every other file is passed to the thumbnail handler that was registered before.
+
+* `switchyard thumb install` records that previous handler per extension, then points the extension at Switchyard.
+* `switchyard thumb revert .md` puts one extension back. Other extensions stay on Switchyard.
+* `switchyard thumb revert --all` restores every extension and leaves the handler registered, so one extension can be turned on again with `thumb install .md`.
+* `switchyard thumb uninstall` restores every extension and removes the handler.
+* `switchyard thumb settings` lists each extension as active, reverted, or off.

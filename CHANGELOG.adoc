@@ -5,6 +5,13 @@ Timeline of Switchyard releases. Detail pages live under `changelog-details/`.
 
 == 2026-12-01
 
+=== Thumbnail handler can be reverted per extension
+
+* `thumb install` registers one thumbnail handler and remembers the previous handler for each extension.
+* `thumb revert .md` puts that extension back. `thumb revert --all` restores every extension and leaves the handler registered. `thumb uninstall` restores every extension and removes the handler.
+* `thumb settings` lists each extension as active, reverted, or off.
+* Detail: link:changelog-details/2026-12-01%20-%20thumbnail-revert.adoc[Thumbnail handler can be reverted per extension].
+
 === Ownership catalog is the watchlist
 
 * Switchyard reads `.devcentr/file-ownership.sdl` and `agent-rules` `catalogs/file-roles.sdl`. It does not keep a third copy of those names.

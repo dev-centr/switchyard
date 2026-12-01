@@ -9,6 +9,7 @@ import std.stdio : stderr, writeln, writefln;
 import std.string : strip;
 
 import assoc;
+import thumbcmd;
 
 enum string versionText = import("version.txt").strip;
 
@@ -35,6 +36,8 @@ int main(string[] args)
             return 0;
         case "doctor":
             return cmdDoctor();
+        case "thumb":
+            return cmdThumb(args[2 .. $]);
         case "show":
             return cmdShow(args[2 .. $]);
         case "snapshot":
@@ -135,8 +138,8 @@ int cmdDoctor()
     writefln("switchyard %s", versionText);
     writeln("os: windows");
     writeln("role: association switchyard (open / icon / thumbnail tracks)");
-    writeln("config: (none yet — SDL watchlist planned)");
-    writeln("data: %LOCALAPPDATA%\\Dev-Centr\\Switchyard (planned)");
+    writeln("thumbnail: switchyard thumb status");
+    writeln("data: %LOCALAPPDATA%\\Dev-Centr\\Switchyard");
     return 0;
 }
 
@@ -148,6 +151,11 @@ void printHelp()
     writeln("  switchyard show <.ext> [<.ext>...]");
     writeln("  switchyard snapshot [--out PATH] <.ext> [<.ext>...]");
     writeln("  switchyard status --snapshot PATH");
+    writeln("  switchyard thumb match <file>");
+    writeln("  switchyard thumb render <file> [--out file.bmp]");
+    writeln("  switchyard thumb install [<.ext>...]");
+    writeln("  switchyard thumb revert --all | <.ext>...");
+    writeln("  switchyard thumb settings | uninstall | status");
     writeln("  switchyard lock-icons   (planned)");
     writeln("  switchyard restore      (planned)");
     writeln("  switchyard doctor");

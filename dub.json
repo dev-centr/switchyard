@@ -1,10 +1,26 @@
 {
 	"name": "switchyard",
-	"description": "Windows file-association switchyard: snapshot, diff, icon lock, and future route intelligence",
+	"description": "Windows file-association switchyard: snapshot, diff, and thumbnail intercept",
 	"copyright": "Copyright © 2026, Dev-Centr",
 	"authors": ["Dev-Centr"],
 	"license": "MIT",
-	"targetType": "executable",
-	"libs-windows": ["advapi32"],
-	"stringImportPaths": ["embed"]
+	"stringImportPaths": ["embed"],
+	"targetPath": "bin",
+	"configurations": [
+		{
+			"name": "application",
+			"targetType": "executable",
+			"targetName": "switchyard",
+			"excludedSourceFiles": ["source/thumbdll.d"],
+			"libs-windows": ["advapi32", "shell32", "ole32", "gdi32", "user32"]
+		},
+		{
+			"name": "thumb",
+			"targetType": "dynamicLibrary",
+			"targetName": "switchyard-thumb",
+			"excludedSourceFiles": ["source/app.d", "source/assoc.d", "source/thumbcmd.d"],
+			"dflags-ldc": ["-betterC", "-mscrtlib=libcmt"],
+			"libs-windows": ["kernel32", "advapi32", "gdi32", "ole32", "user32", "shell32"]
+		}
+	]
 }

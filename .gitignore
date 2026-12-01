@@ -23,6 +23,7 @@ MEMORIES.md
 AI-LOCAL-LIBRARY-DOCS.local.json5
 docs/_local-library-docs/
 *.exe
+/bin/
 *.pdb
 *.obj
 *.lib
