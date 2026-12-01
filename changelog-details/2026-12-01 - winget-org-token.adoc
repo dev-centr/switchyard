@@ -1,0 +1,9 @@
+= 2026-12-01
+
+== Release workflow uses the organization winget token
+
+The release workflow reads `WINGET_TOKEN` from the Dev-Centr organization. It does not use a repository secret.
+
+* The job runs on a version tag, after the Windows package is published.
+* It submits `DevCentr.Switchyard` and selects the Windows x64 MSI.
+* `winget-releaser` updates a package that winget-pkgs already lists. Version 0.1.0 is the first listing, so it stays on https://github.com/microsoft/winget-pkgs/pull/494483[the open pull request] until that merges.

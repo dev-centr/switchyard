@@ -5,6 +5,12 @@ Timeline of Switchyard releases. Detail pages live under `changelog-details/`.
 
 == 2026-12-01
 
+=== Release workflow uses the organization winget token
+
+* After a version tag, the release workflow submits `DevCentr.Switchyard` with the organization secret `WINGET_TOKEN`.
+* That job updates a package that is already in winget-pkgs. The first listing is still https://github.com/microsoft/winget-pkgs/pull/494483[the open pull request].
+* Detail: link:changelog-details/2026-12-01%20-%20winget-org-token.adoc[Release workflow uses the organization winget token].
+
 === Per-user installer ships the app and the command
 
 * `Switchyard-0.1.0-windows-x64.msi` installs the program for the current user, adds a Start menu shortcut, and registers the `switchyard` command in the canonical shim directory. It does not add the install folder to `PATH`.
