@@ -9,6 +9,7 @@ import std.stdio : stderr, writeln, writefln;
 import std.string : strip;
 
 import assoc;
+import gui;
 import thumbcmd;
 
 enum string versionText = import("version.txt").strip;
@@ -36,6 +37,8 @@ int main(string[] args)
             return 0;
         case "doctor":
             return cmdDoctor();
+        case "gui":
+            return cmdGui();
         case "thumb":
             return cmdThumb(args[2 .. $]);
         case "show":
@@ -156,6 +159,7 @@ void printHelp()
     writeln("  switchyard thumb install [<.ext>...]");
     writeln("  switchyard thumb revert --all | <.ext>...");
     writeln("  switchyard thumb settings | uninstall | status");
+    writeln("  switchyard gui");
     writeln("  switchyard lock-icons   (planned)");
     writeln("  switchyard restore      (planned)");
     writeln("  switchyard doctor");

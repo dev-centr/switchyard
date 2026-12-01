@@ -5,6 +5,13 @@ Timeline of Switchyard releases. Detail pages live under `changelog-details/`.
 
 == 2026-12-01
 
+=== Per-user installer ships the app and the command
+
+* `Switchyard-0.1.0-windows-x64.msi` installs the program for the current user, adds a Start menu shortcut, and registers the `switchyard` command in the canonical shim directory. It does not add the install folder to `PATH`.
+* The same package is the base app and the command-line tool. `switchyard gui` opens the settings window.
+* Windows x64 only. Switchyard talks to the Windows shell, so macOS, Linux, and FreeBSD packages are not part of this product. An arm64 Windows build is not in 0.1.0.
+* Detail: link:changelog-details/2026-12-01%20-%20windows-installer.adoc[Per-user installer ships the app and the command].
+
 === Thumbnail handler can be reverted per extension
 
 * `thumb install` registers one thumbnail handler and remembers the previous handler for each extension.

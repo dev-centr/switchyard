@@ -275,26 +275,43 @@ int cmdRevert(string[] args)
     return 0;
 }
 
-int cmdSettings()
+string thumbSettingsReport()
 {
+    import std.array : appender;
+    auto buf = appender!string();
     string dll = regSz(`Software\Classes\CLSID\` ~ ourClsid ~ `\InprocServer32`, null);
-    writefln("handler %s", dll.length ? dll : "(not registered)");
-    writeln("revert one:  switchyard thumb revert <.ext>");
-    writeln("revert all:  switchyard thumb revert --all");
-    writeln("remove:      switchyard thumb uninstall");
+    buf.put("handler ");
+    buf.put(dll.length ? dll : "(not registered)");
+    buf.put("\n");
     auto exts = knownExtensions();
     if (!exts.length)
     {
-        writeln("(no extensions)");
-        return 0;
+        buf.put("(no extensions)\n");
+        return buf.data;
     }
     foreach (ext; exts)
     {
         string cur = regSz(handlerKey(ext), null);
         string prev = regSz(prevKey(ext), null);
         string state = cur == ourClsid ? "active" : (prev.length ? "reverted" : "off");
-        writefln("%s %s current %s previous %s", ext, state, cur.length ? cur : "(none)", prev.length ? prev : "(none)");
+        buf.put(ext);
+        buf.put(" ");
+        buf.put(state);
+        buf.put(" current ");
+        buf.put(cur.length ? cur : "(none)");
+        buf.put(" previous ");
+        buf.put(prev.length ? prev : "(none)");
+        buf.put("\n");
     }
+    return buf.data;
+}
+
+int cmdSettings()
+{
+    writeln(thumbSettingsReport());
+    writeln("revert one:  switchyard thumb revert <.ext>");
+    writeln("revert all:  switchyard thumb revert --all");
+    writeln("remove:      switchyard thumb uninstall");
     return 0;
 }
 

@@ -18,7 +18,7 @@
 			"name": "thumb",
 			"targetType": "dynamicLibrary",
 			"targetName": "switchyard-thumb",
-			"excludedSourceFiles": ["source/app.d", "source/assoc.d", "source/thumbcmd.d"],
+			"excludedSourceFiles": ["source/app.d", "source/assoc.d", "source/thumbcmd.d", "source/gui.d"],
 			"dflags-ldc": ["-betterC", "-mscrtlib=libcmt"],
 			"libs-windows": ["kernel32", "advapi32", "gdi32", "ole32", "user32", "shell32"]
 		}

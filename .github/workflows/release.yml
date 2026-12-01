@@ -1,0 +1,82 @@
+name: Release
+
+# Windows x64 only. Switchyard edits the Windows shell, so the desktop
+# matrix's macOS, Linux, and FreeBSD slices do not apply. arm64 Windows
+# is not in 0.1.0.
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows-x64:
+    name: windows-x64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+
+      - name: Stamp version from the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_NAME -match '^v(\d+\.\d+\.\d+)$') {
+            $enc = New-Object System.Text.UTF8Encoding $false
+            [System.IO.File]::WriteAllText("embed/version.txt", $Matches[1] + "`n", $enc)
+          }
+
+      - name: Build
+        shell: pwsh
+        run: |
+          dub build --compiler=ldc2 --build=release --config=application
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dub build --compiler=ldc2 --build=release --config=thumb
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Install WiX
+        shell: pwsh
+        run: dotnet tool install --global wix --version 5.0.2
+
+      - name: Package MSI and zip
+        shell: pwsh
+        run: |
+          $env:Path += ";$env:USERPROFILE\.dotnet\tools"
+          ./packaging/build-msi.ps1
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app-windows-x64
+          retention-days: 1
+          path: |
+            dist/*.msi
+            dist/*.zip
+            dist/SHA256SUMS
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Continue"
+          $tag = $env:GITHUB_REF_NAME
+          $title = $tag.TrimStart("v")
+          gh release view $tag --repo $env:GITHUB_REPOSITORY
+          $exists = $LASTEXITCODE -eq 0
+          if ($exists) {
+            gh release upload $tag dist/*.msi dist/*.zip dist/SHA256SUMS --repo $env:GITHUB_REPOSITORY --clobber
+          } else {
+            gh release create $tag dist/*.msi dist/*.zip dist/SHA256SUMS --repo $env:GITHUB_REPOSITORY --title $title --latest --notes "Windows x64 installer. The package includes the Switchyard window and the switchyard command."
+          }

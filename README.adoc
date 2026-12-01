@@ -70,6 +70,27 @@ Depth lives in link:PLAN.adoc[PLAN.adoc] and `docs/` as the product grows.
 * Platform
 ** Windows (file associations / registry)
 
+== Install
+
+Windows x64. The program edits the Windows shell, so there is no macOS or Linux package. An arm64 Windows build is not in 0.1.0.
+
+The installer is the base app and the command together. It registers `switchyard` in the user shim directory (`%USERPROFILE%\.local\bin`) and does not add the install folder to `PATH`.
+
+[source,powershell]
+----
+winget install DevCentr.Switchyard
+----
+
+Until that package is in the winget community repository, install the release MSI:
+
+[source,powershell]
+----
+msiexec /i Switchyard-0.1.0-windows-x64.msi /qn
+switchyard version
+----
+
+The Start menu shortcut named Switchyard opens the settings window (`switchyard gui`).
+
 == Getting Started
 
 === Prerequisites

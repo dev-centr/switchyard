@@ -17,13 +17,20 @@
 !/examples/**
 !/.github/
 !/.github/**
+!/packaging/
+!/packaging/**
+!/.devcentr/
+!/.devcentr/**
 
 # Local / generated (never allow-listed)
 MEMORIES.md
 AI-LOCAL-LIBRARY-DOCS.local.json5
 docs/_local-library-docs/
 *.exe
+!/packaging/osh-shim.exe
 /bin/
+/dist/
+/packaging/stage/
 *.pdb
 *.obj
 *.lib

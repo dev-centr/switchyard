@@ -1,0 +1,10 @@
+catalog "file-ownership" version "1" {
+  owner "dev-centr/switchyard" {
+    repository "https://github.com/dev-centr/switchyard"
+    glyph agents
+    file "packaging/register-shim.ps1" {
+      scope sole
+      role "Installer script that registers the switchyard command shim. The installed copy is not a second claim."
+    }
+  }
+}

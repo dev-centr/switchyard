@@ -1,0 +1,11 @@
+= 2026-12-01
+
+== Per-user installer ships the app and the command
+
+Switchyard 0.1.0 is one Windows package. The installer puts the program and the thumbnail handler under the current user's local app data, adds a Start menu shortcut named Switchyard, and registers the `switchyard` command.
+
+* The command is a shim in `%USERPROFILE%\.local\bin`, not a new `PATH` entry for the install folder (`SH-1`, `SH-15`).
+* The Start menu shortcut opens `switchyard gui`. That window is the base app. The same executable is the command-line tool.
+* The release also includes a zip of the same files and `SHA256SUMS`.
+* Winget package id: `DevCentr.Switchyard`. The manifest installs this MSI.
+* Platform: Windows x64. Other operating systems are out of scope because the program edits Windows file associations. arm64 Windows is not built for 0.1.0.

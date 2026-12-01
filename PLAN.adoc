@@ -88,7 +88,8 @@ See Dev-Centr Software Product Essentials. For this Windows utility:
 * [ ] `--version` with build id
 * [ ] `doctor` / debug dump (redacted)
 * [ ] Changelog + README
-* [ ] Signed installer + winget path before 1.0
+* [x] Per-user MSI for 0.1.0 (Windows x64). The package is the settings window and the `switchyard` command. macOS, Linux, and FreeBSD are out of scope. arm64 Windows is not in this release. Authenticode signing is still open.
+* [ ] winget community listing (`DevCentr.Switchyard`) after the first release asset is public
 * [ ] About surface when GUI lands
 * [ ] Auto-update or winget updates before 1.0
 
