@@ -3,6 +3,12 @@
 
 Timeline of Switchyard releases. Detail pages live under `changelog-details/`.
 
+== 2026-12-07
+
+=== Standardized Updates & Diagnostics settings
+
+* Added `app-essentials` to the Settings window (`Updates & Diagnostics…` modal) with SHA-256 verified GitHub Release updates, rotating logs, redacted debug info copy/dump export, external log openers, and `latest.json` (`devcentr.update-feed/v1`) emission in `.github/workflows/release.yml`.
+
 == 2026-12-01
 
 === Release workflow uses the organization winget token
