@@ -1,4 +1,6 @@
 = 2026-12-01
+:hide-page:
+:navtree-parent: changelog.adoc
 
 == Thumbnail handler can be reverted per extension
 

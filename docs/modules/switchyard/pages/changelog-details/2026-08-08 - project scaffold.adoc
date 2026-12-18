@@ -1,4 +1,8 @@
-= 2026-08-08 — Project scaffold
+= 2026-08-08
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Project scaffold
 
 == Added
 

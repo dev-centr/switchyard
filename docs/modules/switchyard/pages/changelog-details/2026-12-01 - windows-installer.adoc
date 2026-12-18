@@ -1,4 +1,6 @@
 = 2026-12-01
+:hide-page:
+:navtree-parent: changelog.adoc
 
 == Per-user installer ships the app and the command
 

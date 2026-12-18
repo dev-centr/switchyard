@@ -4,8 +4,6 @@
 !/LICENSE
 !/PLAN.adoc
 !/CHANGELOG.adoc
-!/changelog-details/
-!/changelog-details/**
 !/dub.json
 !/source/
 !/source/**

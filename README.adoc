@@ -126,7 +126,7 @@ See link:PLAN.adoc[PLAN.adoc].
 
 == Changelog
 
-link:CHANGELOG.adoc[Changelog]
+See the published changelog at https://docs.devcentr.org/tools/switchyard/changelog/ (source: link:docs/modules/switchyard/pages/changelog.adoc[changelog.adoc]).
 
 == License
 

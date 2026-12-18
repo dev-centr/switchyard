@@ -1,3 +1,4 @@
 .Switchyard
 * xref:index.adoc[Overview]
+* xref:changelog.adoc[Changelog]
 * xref:getting-started.adoc[Getting started]

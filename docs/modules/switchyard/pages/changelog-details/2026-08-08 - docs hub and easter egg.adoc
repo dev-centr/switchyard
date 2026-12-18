@@ -1,4 +1,8 @@
-= 2026-08-08 — Docs hub and easter egg
+= 2026-08-08
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Docs hub and easter egg
 
 == Added
 
