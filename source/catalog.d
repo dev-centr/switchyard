@@ -611,8 +611,10 @@ private bool findRepo(const(wchar)* file, wchar* root, int rootCap, wchar* own, 
     while (dir[0])
     {
         wchar[1200] candidate;
-        if (joinPath(dir.ptr, ".devcentr\\file-ownership.sdl"w.ptr, candidate.ptr, candidate.length)
+        if ((joinPath(dir.ptr, ".devcentr\\file-ownership.kdl"w.ptr, candidate.ptr, candidate.length)
                 && fileExists(candidate.ptr))
+                || (joinPath(dir.ptr, ".devcentr\\file-ownership.sdl"w.ptr, candidate.ptr, candidate.length)
+                && fileExists(candidate.ptr)))
         {
             int r = 0;
             while (dir[r] && r + 1 < rootCap)
@@ -796,9 +798,9 @@ extern (C) int listInterceptExtensions(const(wchar)* rolesPath, char* dest, int 
     dest[0] = 0;
     int used = 0;
     const(char)* banned = ".png\0.jpg\0.jpeg\0.gif\0.webp\0.bmp\0.svg\0.pdf\0.exe\0.dll\0.ico\0";
-    const(char)*[11] docs = [".md", ".markdown", ".adoc", ".txt", ".rst", ".json", ".json5", ".sdl", ".toml", ".yaml", ".yml"];
+    const(char)*[12] docs = [".md", ".markdown", ".adoc", ".txt", ".rst", ".json", ".json5", ".kdl", ".sdl", ".toml", ".yaml", ".yml"];
     int di;
-    for (di = 0; di < 11; di++)
+    for (di = 0; di < 12; di++)
         used = appendExt(dest, destLen, used, docs[di], banned);
     if (rolesPath && rolesPath[0])
     {

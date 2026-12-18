@@ -118,7 +118,7 @@ dub run -- doctor
 
 * Icon lock / restore
 * Snapshot diff (`status`)
-* Apply `.devcentr/file-ownership.sdl` and `file-roles.sdl` (no separate watchlist)
+* Apply `.devcentr/file-ownership.kdl` and `file-roles.kdl` (no separate watchlist)
 * Tray UI + About / debug dump
 * Installer + winget before 1.0
 

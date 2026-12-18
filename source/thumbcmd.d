@@ -77,9 +77,12 @@ private string findRoles()
         code = environment.get("code");
     if (code.length)
     {
-        auto p = buildPath(code, "github.com", "dev-centr", "agent-rules", "catalogs", "file-roles.sdl");
-        if (exists(p))
-            return p;
+        auto pKdl = buildPath(code, "github.com", "dev-centr", "agent-rules", "catalogs", "file-roles.kdl");
+        if (exists(pKdl))
+            return pKdl;
+        auto pSdl = buildPath(code, "github.com", "dev-centr", "agent-rules", "catalogs", "file-roles.sdl");
+        if (exists(pSdl))
+            return pSdl;
     }
     return null;
 }
@@ -205,7 +208,7 @@ int cmdInstall(string[] only)
     auto roles = findRoles();
     if (!roles.length)
     {
-        stderr.writeln("file-roles.sdl was not found. Set CODE_ROOT or SWITCHYARD_ROLES.");
+        stderr.writeln("file-roles.kdl (or file-roles.sdl) was not found. Set CODE_ROOT or SWITCHYARD_ROLES.");
         return 1;
     }
     if (!writeSz("Software\\Dev-Centr\\Switchyard", null, roles))
