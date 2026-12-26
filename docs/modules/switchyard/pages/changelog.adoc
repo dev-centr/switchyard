@@ -4,6 +4,12 @@
 
 Timeline of Switchyard releases. Detail pages live under `changelog-details/`.
 
+== 2026-12-25
+
+=== Hive root env is CODE_ROOT only
+
+* Role catalog lookup reads `CODE_ROOT` only.
+
 == 2026-12-07
 
 === Standardized Updates & Diagnostics settings

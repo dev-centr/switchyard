@@ -73,8 +73,6 @@ private string findRoles()
     if (env.length && exists(env))
         return env;
     auto code = environment.get("CODE_ROOT");
-    if (!code.length)
-        code = environment.get("code");
     if (code.length)
     {
         auto pKdl = buildPath(code, "github.com", "dev-centr", "agent-rules", "catalogs", "file-roles.kdl");
